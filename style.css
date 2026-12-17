@@ -5,3 +5,41 @@
 @media(max-width:760px){.app-shell{width:min(100% - 20px,600px);margin:10px auto}.topbar{padding:11px 14px}.tabs{margin:9px 0 17px;padding:5px}.tab{padding:10px 12px}.tab span{font-size:10px}.dashboard-grid{grid-template-columns:1fr}.side-column{display:grid;grid-template-columns:1fr 1fr}.glass-card{padding:17px}.main-card{padding:18px}.water-area{gap:20px}.water-visual{width:155px;height:155px}.water-center strong{font-size:29px}.progress-number strong{font-size:27px}.welcome-row{align-items:flex-start}.streak-chip{min-width:auto;padding:8px 10px}.streak-chip small{display:none}.achievement-grid{grid-template-columns:repeat(2,1fr)}.stats-cards{gap:8px}.stat-card{padding:13px}.stat-card strong{font-size:17px}.stat-card small{font-size:9px}.calendar-card{padding:14px}.calendar-grid{gap:4px}.calendar-day{border-radius:8px}.streak-banner{gap:10px}.streak-flame{font-size:32px}.streak-banner strong{font-size:19px}.streak-divider{margin:0 3px}.top-date{font-size:9px}}
 @media(max-width:420px){.brand small{display:none}.welcome-row{flex-direction:column}.water-area{gap:13px}.water-visual{width:138px;height:138px}.progress-info{width:48%}.progress-number{display:block}.progress-number span{display:block;margin-top:3px}.goal-line{font-size:8px;flex-direction:column;gap:4px}.quick-buttons{gap:5px}.quick-btn{font-size:12px;padding:11px 2px}.custom-form{flex-direction:column}.custom-form .aero-button{width:100%}.side-column{grid-template-columns:1fr}.calendar-legend{gap:9px}.calendar-legend span{font-size:8px}.achievement-grid{gap:8px}.achievement{padding:14px}.stats-cards{grid-template-columns:1fr 1fr}.stats-cards .stat-card:last-child{grid-column:span 2}.preset-control input{width:48px}.setting-row{align-items:flex-start;flex-direction:column}.setting-control input{width:130px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* AQUA refinement: clearer typography, prominent top action, easy correction */
+.top-add-button{border:1px solid rgba(255,255,255,.95);border-radius:11px;padding:10px 16px;background:linear-gradient(145deg,#a8e5ff,#319bd2 68%,#167cb7);color:#fff;font:800 14px Manrope,sans-serif;text-shadow:0 1px 2px #246b91;box-shadow:0 4px 12px #347eaa45,inset 0 1px 2px #fff;cursor:pointer;white-space:nowrap}
+.top-add-button:active{transform:translateY(1px);filter:brightness(.97)}
+.manage-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+.undo-button{border:1px solid rgba(255,255,255,.95);border-radius:9px;padding:9px 12px;background:linear-gradient(145deg,#fff,#e2f3fc);color:#39799d;font:700 11px Manrope,sans-serif;cursor:pointer;box-shadow:0 2px 7px #498ab51e}
+.manage-row>span{font-size:10px;color:var(--muted)}
+/* Slightly larger, more comfortable reading sizes */
+body{font-size:15px}
+.top-date{font-size:13px}
+.tab{font-size:13px}
+.eyebrow{font-size:10px}
+.muted{font-size:13px}
+.section-label b{font-size:14px}
+.section-label span{font-size:11px}
+.quick-btn{font-size:16px}
+.quick-btn small{font-size:10px}
+.custom-form input{font-size:14px}
+.aero-button{font-size:12px}
+.mini-stat b{font-size:15px}
+.mini-stat small{font-size:10px}
+.stat-card small{font-size:11px}
+.stat-card strong{font-size:24px}
+.calendar-day{font-size:13px}
+.weekdays span{font-size:10px}
+.calendar-legend{font-size:10px}
+.entry-item{font-size:13px;padding:11px 12px}
+.entry-item small{font-size:11px}
+.text-button{font-size:11px}
+.achievement b{font-size:13px}
+.achievement small{font-size:10px}
+.setting-row b{font-size:13px}
+.setting-row small{font-size:10px}
+.settings-card .muted{font-size:13px}
+.empty-note{font-size:12px}
+footer{font-size:10px}
+@media(max-width:760px){.top-add-button{font-size:12px;padding:9px 11px}.top-date{font-size:10px}.tab{font-size:12px}.muted{font-size:12px}.quick-btn{font-size:15px}.stat-card strong{font-size:20px}}
+@media(max-width:420px){.topbar{gap:8px}.top-date{display:none}.top-add-button{margin-left:auto}.manage-row{align-items:flex-start;flex-direction:column}.manage-row>span{font-size:10px}}

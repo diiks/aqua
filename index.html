@@ -16,6 +16,7 @@
     <header class="topbar aero">
       <a class="brand" href="#" aria-label="AQUA — главная"><span class="brand-drop">◆</span><span>AQUA</span><small>WATER TRACKER</small></a>
       <div class="top-date" id="topDate"></div>
+      <button class="top-add-button" id="topQuickAdd" type="button">＋250 мл</button>
       <button class="icon-button" id="installBtn" hidden title="Установить приложение">＋</button>
     </header>
 
@@ -58,6 +59,7 @@
                 <button class="quick-btn primary" data-amount="250">+250 <small>мл</small></button>
                 <button class="quick-btn" data-amount="500">+500 <small>мл</small></button>
               </div>
+              <div class="manage-row"><button type="button" class="undo-button" id="undoLast">↶ Удалить последнее добавление</button><span>Ошибочную запись можно отменить</span></div>
               <form id="customForm" class="custom-form"><label class="sr-only" for="customAmount">Свой объём в миллилитрах</label><input id="customAmount" type="number" min="1" max="5000" placeholder="Свой объём, мл" inputmode="numeric"><button class="aero-button" type="submit">Добавить воду</button></form>
             </div>
           </article>
@@ -68,10 +70,6 @@
               <div class="mini-stat"><span class="stat-icon">◷</span><div><b id="entryCount">0</b><small>добавлений</small></div></div>
               <div class="mini-stat"><span class="stat-icon">◉</span><div><b id="lastDrink">—</b><small>последняя запись</small></div></div>
               <div class="mini-stat"><span class="stat-icon">✧</span><div><b id="todayStatus">В процессе</b><small>статус цели</small></div></div>
-            </article>
-            <article class="glass-card mini-card">
-              <div class="card-heading"><div><p class="eyebrow">ИСТОРИЯ</p><h3>Последние записи</h3></div><button class="text-button" data-go="calendar">Все →</button></div>
-              <div id="recentEntries" class="recent-list"><p class="empty-note">Здесь появятся твои записи.</p></div>
             </article>
           </aside>
         </div>
