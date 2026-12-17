@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#79bde8">
+  <meta name="description" content="AQUA — персональный счётчик питьевой воды">
+  <title>AQUA — Water Tracker</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wallpaper"></div>
+  <div class="app-shell">
+    <header class="topbar aero">
+      <a class="brand" href="#" aria-label="AQUA — главная"><span class="brand-drop">◆</span><span>AQUA</span><small>WATER TRACKER</small></a>
+      <div class="top-date" id="topDate"></div>
+      <button class="icon-button" id="installBtn" hidden title="Установить приложение">＋</button>
+    </header>
+
+    <nav class="tabs aero" aria-label="Разделы">
+      <button class="tab active" data-view="dashboard">◈ <span>Главная</span></button>
+      <button class="tab" data-view="calendar">▦ <span>Календарь</span></button>
+      <button class="tab" data-view="statistics">▥ <span>Статистика</span></button>
+      <button class="tab" data-view="achievements">♛ <span>Достижения</span></button>
+      <button class="tab" data-view="settings">⚙ <span>Настройки</span></button>
+    </nav>
+
+    <main>
+      <section class="view active" id="dashboard">
+        <div class="welcome-row">
+          <div><p class="eyebrow">ТВОЙ ЛИЧНЫЙ WATER TRACKER</p><h1>Сегодня — твой день<span class="blue-dot">.</span></h1><p class="muted">Маленькие привычки складываются в большие изменения.</p></div>
+          <div class="streak-chip aero"><span>🔥</span><div><b id="dashStreak">0 дней</b><small>текущая серия</small></div></div>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="glass-card main-card">
+            <div class="card-heading"><div><p class="eyebrow">ЕЖЕДНЕВНЫЙ ПРОГРЕСС</p><h2>Твой водный баланс</h2></div><span class="live-pill"><i></i> TODAY</span></div>
+            <div class="water-area">
+              <div class="water-visual" id="waterVisual">
+                <div class="water-fill" id="waterFill"></div>
+                <div class="water-shine"></div>
+                <div class="water-center"><strong id="totalToday">0</strong><span>мл выпито</span></div>
+              </div>
+              <div class="progress-info">
+                <div class="progress-number"><strong id="percentToday">0%</strong><span>от дневной цели</span></div>
+                <div class="progress-track"><div id="progressBar"></div></div>
+                <div class="goal-line"><span>Цель: <b id="goalLabel">2000 мл</b></span><span>Осталось: <b id="remainingToday">2000 мл</b></span></div>
+                <div class="encouragement" id="encouragement">Начни с первого стакана 💧</div>
+              </div>
+            </div>
+            <div class="add-section">
+              <div class="section-label"><b>Добавить воду</b><span>Выбери объём или введи свой</span></div>
+              <div class="quick-buttons">
+                <button class="quick-btn" data-amount="100">+100 <small>мл</small></button>
+                <button class="quick-btn" data-amount="150">+150 <small>мл</small></button>
+                <button class="quick-btn primary" data-amount="250">+250 <small>мл</small></button>
+                <button class="quick-btn" data-amount="500">+500 <small>мл</small></button>
+              </div>
+              <form id="customForm" class="custom-form"><label class="sr-only" for="customAmount">Свой объём в миллилитрах</label><input id="customAmount" type="number" min="1" max="5000" placeholder="Свой объём, мл" inputmode="numeric"><button class="aero-button" type="submit">Добавить воду</button></form>
+            </div>
+          </article>
+
+          <aside class="side-column">
+            <article class="glass-card mini-card">
+              <p class="eyebrow">СЕГОДНЯ</p><h3>Твоя активность</h3>
+              <div class="mini-stat"><span class="stat-icon">◷</span><div><b id="entryCount">0</b><small>добавлений</small></div></div>
+              <div class="mini-stat"><span class="stat-icon">◉</span><div><b id="lastDrink">—</b><small>последняя запись</small></div></div>
+              <div class="mini-stat"><span class="stat-icon">✧</span><div><b id="todayStatus">В процессе</b><small>статус цели</small></div></div>
+            </article>
+            <article class="glass-card mini-card">
+              <div class="card-heading"><div><p class="eyebrow">ИСТОРИЯ</p><h3>Последние записи</h3></div><button class="text-button" data-go="calendar">Все →</button></div>
+              <div id="recentEntries" class="recent-list"><p class="empty-note">Здесь появятся твои записи.</p></div>
+            </article>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="calendar">
+        <div class="page-heading"><div><p class="eyebrow">ТВОЯ ИСТОРИЯ</p><h1>Календарь</h1><p class="muted">Выбирай день, чтобы посмотреть результат и записи.</p></div></div>
+        <article class="glass-card calendar-card">
+          <div class="calendar-toolbar"><button class="round-btn" id="prevMonth" aria-label="Предыдущий месяц">‹</button><h2 id="monthTitle"></h2><button class="round-btn" id="nextMonth" aria-label="Следующий месяц">›</button></div>
+          <div class="calendar-grid weekdays"><span>ПН</span><span>ВТ</span><span>СР</span><span>ЧТ</span><span>ПТ</span><span>СБ</span><span>ВС</span></div>
+          <div class="calendar-grid" id="calendarDays"></div>
+          <div class="calendar-legend"><span><i class="legend-dot done"></i> Цель выполнена</span><span><i class="legend-dot partial"></i> Есть записи</span><span><i class="legend-dot none"></i> Нет записей</span></div>
+        </article>
+        <article class="glass-card selected-day-card">
+          <div class="card-heading"><div><p class="eyebrow">ВЫБРАННАЯ ДАТА</p><h2 id="selectedDateTitle">Сегодня</h2></div><span class="day-total" id="selectedDayTotal">0 мл</span></div>
+          <div id="selectedDayEntries" class="entry-list"><p class="empty-note">За этот день пока нет записей.</p></div>
+        </article>
+      </section>
+
+      <section class="view" id="statistics">
+        <div class="page-heading"><div><p class="eyebrow">ЦИФРЫ И ПРИВЫЧКИ</p><h1>Статистика</h1><p class="muted">Смотри на динамику, а не на один отдельный день.</p></div></div>
+        <div class="stats-cards">
+          <article class="glass-card stat-card"><span>◈</span><small>Среднее за 7 дней</small><strong id="avgWeek">0 мл</strong></article>
+          <article class="glass-card stat-card"><span>✦</span><small>Выполнено целей</small><strong id="goalsWeek">0 / 7</strong></article>
+          <article class="glass-card stat-card"><span>♛</span><small>Лучший день</small><strong id="bestDay">—</strong></article>
+        </div>
+        <article class="glass-card chart-card"><div class="card-heading"><div><p class="eyebrow">ПОСЛЕДНИЕ 7 ДНЕЙ</p><h2>Твой прогресс</h2></div><span class="chart-unit">мл</span></div><div class="bar-chart" id="weekChart"></div></article>
+        <article class="glass-card chart-card"><div class="card-heading"><div><p class="eyebrow">ПОСЛЕДНИЕ 30 ДНЕЙ</p><h2>Регулярность</h2></div></div><div class="month-strip" id="monthStrip"></div><div class="month-strip-labels"><span>30 дней назад</span><span>Сегодня</span></div></article>
+      </section>
+
+      <section class="view" id="achievements">
+        <div class="page-heading"><div><p class="eyebrow">ТВОИ МАЛЕНЬКИЕ ПОБЕДЫ</p><h1>Достижения</h1><p class="muted">Каждая отметка — результат твоей заботы о себе.</p></div></div>
+        <article class="glass-card streak-banner"><div class="streak-flame">🔥</div><div><p class="eyebrow">ТЕКУЩАЯ СЕРИЯ</p><strong id="currentStreak">0 дней</strong><small>подряд с выполненной целью</small></div><div class="streak-divider"></div><div><p class="eyebrow">ЛУЧШАЯ СЕРИЯ</p><strong id="bestStreak">0 дней</strong><small>твой личный рекорд</small></div></article>
+        <div class="achievement-grid" id="achievementGrid"></div>
+      </section>
+
+      <section class="view" id="settings">
+        <div class="page-heading"><div><p class="eyebrow">ПОД ТЕБЯ</p><h1>Настройки</h1><p class="muted">Настрой AQUA так, как удобно именно тебе.</p></div></div>
+        <article class="glass-card settings-card">
+          <div class="setting-row"><div><b>Дневная цель</b><small>Количество чистой воды в день</small></div><div class="setting-control"><input id="goalInput" type="number" min="250" max="10000" step="50" value="2000"><span>мл</span></div></div>
+          <div class="setting-row"><div><b>Быстрые объёмы</b><small>Кнопки на главном экране</small></div><div class="preset-control"><input id="preset1" type="number" min="1" max="5000" value="100"><input id="preset2" type="number" min="1" max="5000" value="150"><input id="preset3" type="number" min="1" max="5000" value="250"><input id="preset4" type="number" min="1" max="5000" value="500"></div></div>
+          <button class="aero-button" id="saveSettings">Сохранить настройки</button>
+        </article>
+        <article class="glass-card settings-card">
+          <p class="eyebrow">ТВОИ ДАННЫЕ</p><h2>Резервная копия</h2><p class="muted">Экспортируй историю в файл и импортируй её обратно, например при смене браузера или телефона.</p>
+          <div class="backup-actions"><button class="aero-button" id="exportData">↓ Экспортировать данные</button><label class="aero-button file-label">↑ Импортировать данные<input id="importData" type="file" accept="application/json,.json" hidden></label></div>
+          <p class="storage-note" id="storageNote">Данные сохраняются на этом устройстве в браузере.</p>
+        </article>
+        <article class="glass-card settings-card danger-zone"><p class="eyebrow">ОСТОРОЖНО</p><h2>Очистка данных</h2><p class="muted">Удалит все записи и достижения на этом устройстве. Сначала сделай резервную копию.</p><button class="danger-button" id="clearData">Удалить все данные</button></article>
+      </section>
+    </main>
+    <footer> A Q U A <span>•</span> Сделано для твоей ежедневной заботы о себе</footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
